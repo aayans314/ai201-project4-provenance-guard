@@ -131,6 +131,30 @@ A sample of the `GET /log` endpoint showing structured JSON:
 }
 ```
 
+## Stretch Features
+As per the rubric requirements, we have implemented 3 stretch features:
+
+1. **Ensemble Detection**: Our pipeline incorporates 3 distinct detection signals (Groq LLM for semantics, Python Stylometrics for structural variance, and N-gram repetitiveness for phrase reuse). They are combined using a weighted average `(0.60 * LLM + 0.25 * Stylometric + 0.15 * N-gram)` to produce the final confidence score, making the system significantly more robust against single-signal blind spots.
+
+2. **Provenance Certificate**: We designed a "Verified Human" credential system. Creators can verify their identity via the `POST /verify` endpoint. Once verified, any human-written content they submit receives an enhanced transparency label: `"✓ Verified Human: This content was written by a verified creator and natural writing patterns were detected."`
+   * **Endpoint**: `POST /verify` with payload `{"creator_id": "user1"}`
+
+3. **Analytics Dashboard**: We built an analytics view (`GET /analytics`) that aggregates the SQLite audit log to provide a platform-wide view of detection patterns, appeal rates, and the average confidence score across all submissions.
+   * **Sample Output**:
+   ```json
+   {
+     "appeal_rate_percentage": 33.33,
+     "average_confidence_score": 0.49,
+     "detection_patterns": {
+       "likely_ai": 1,
+       "likely_human": 1,
+       "uncertain": 1
+     },
+     "total_appeals": 1,
+     "total_submissions": 3
+   }
+   ```
+
 ## Known Limitations
 The system will likely misclassify **Poetry or Song Lyrics** as AI-generated. Poetry relies heavily on repeating structural elements (refrains, repetitive sentence lengths, anaphora), which our N-gram repetitiveness and Stylometric sentence length variance signals will score as highly uniform, dragging the confidence score into the `likely_ai` range despite being deeply human.
 

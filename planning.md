@@ -52,6 +52,13 @@ The label will vary depending on the confidence score thresholds defined above.
 1. **Poetry or Lyrical Prose**: Human poetry often uses repetitive sentence lengths and refrains. Our stylometric and N-gram signals might misinterpret this intentional repetition as AI uniformity, leading to a false positive.
 2. **Academic or Technical Papers**: Highly formal human writing often avoids contractions, uses standardized vocabulary, and follows rigid paragraph structures. The LLM signal might interpret this generic, sterile tone as AI-generated.
 
+## 6. Stretch Features
+
+To exceed the core requirements, we will implement the following 3 stretch features:
+1. **Ensemble Detection**: Instead of just 2 signals, we will implement 3 independent signals (Groq LLM, Stylometric Heuristics, and N-gram Repetitiveness) and ensemble them with a weighted average `(0.60 * LLM + 0.25 * Stylometric + 0.15 * N-gram)` to produce a robust final score.
+2. **Provenance Certificate**: We will build a `POST /verify` endpoint to allow creators to verify their identity (mocked OAuth/ID). Once verified, any human-written content they submit (`confidence < 0.35`) will receive an enhanced "Verified Human" Transparency Label.
+3. **Analytics Dashboard**: We will build a `GET /analytics` endpoint that aggregates the SQLite audit log to show platform-wide detection patterns, appeal rates, and average confidence scores.
+
 ## Architecture
 
 **Submission Flow:**
