@@ -132,8 +132,8 @@ def get_confidence_score(text):
     stylo = evaluate_stylometrics(text)
     ngram = evaluate_ngram(text)
     
-    # Weights: 50% LLM, 30% Stylometric, 20% N-gram
-    final_score = (0.50 * llm) + (0.35 * stylo) + (0.20 * ngram)
+    # Weights: 60% LLM, 25% Stylometric, 15% N-gram
+    final_score = (0.60 * llm) + (0.25 * stylo) + (0.15 * ngram)
     
     # Ensure it's bounded 0.0 to 1.0
     final_score = max(0.0, min(1.0, final_score))
