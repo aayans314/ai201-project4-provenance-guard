@@ -73,6 +73,20 @@ def get_attribution(confidence):
     else:
         return "likely_ai"
 
+@app.route("/", methods=["GET"])
+def index():
+    return jsonify({
+        "message": "Welcome to Provenance Guard API!",
+        "endpoints": {
+            "POST /submit": "Submit text for attribution analysis",
+            "POST /appeal": "Appeal a classification decision",
+            "GET /log": "View the audit log",
+            "GET /analytics": "View system analytics",
+            "POST /verify": "Verify a creator for Provenance Certificates"
+        }
+    }), 200
+
+
 @app.route("/submit", methods=["POST"])
 @limiter.limit("10 per minute;100 per day")
 def submit():
